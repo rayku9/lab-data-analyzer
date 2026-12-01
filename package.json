@@ -1,0 +1,11 @@
+{
+  "name": "lab-data-analyzer",
+  "version": "0.1.0",
+  "description": "Prototype AI lab data analyzer (placeholder analysis engine). Static site, no build step.",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "mock-ai": "node tools/mock-ai-server.js 8787",
+    "test": "node tests/test-stats.js && node tests/run.js"
+  }
+}

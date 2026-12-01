@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Data Analyzer (prototype)</title>
+<meta name="description" content="Prototype AI lab data analyzer: load instrument data, clean it transparently, flag outliers, run guarded statistics and analyse microscopy images. The analysis engine is a placeholder that real AI can replace.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c41e3a'/%3E%3Cpath d='M6 22l6-8 5 5 9-11' fill='none' stroke='%23ffcc00' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Lab Data Analyzer</h1>
+  <span class="sub">Prototype · ENGR 102 · “AI for Research”</span>
+  <span class="spacer"></span>
+  <button id="engine-btn" class="engine-btn" aria-haspopup="dialog" title="Open the engine settings">Engine: placeholder (no AI)</button>
+</header>
+<div class="banner" role="note"><strong>No AI model is used in this demo.</strong> The “smart” steps (outlier flags, plain-language summary, Q&amp;A, image counting) are rule-based placeholders behind a single adapter, marked <span class="chip chip-ph">placeholder</span>. Everything marked <span class="chip chip-real">computed</span> is real maths, checked against SciPy. Open the engine settings to see how a real model plugs in.</div>
+<nav class="tabs" role="tablist" aria-label="Workflow steps" id="tabs"></nav>
+<main id="view" tabindex="-1"></main>
+<footer>
+  Runs entirely in your browser: files are never uploaded unless you select the custom endpoint engine. · <a href="docs/ADDING-REAL-AI.md">How to plug in real AI</a> · Prototype for a class project, not validated for research or clinical use.
+</footer>
+
+<dialog id="engine-dialog" aria-labelledby="engine-title">
+  <div class="dlg-head"><h2 id="engine-title" style="margin:0">Analysis engine</h2><button id="engine-close" aria-label="Close">Close</button></div>
+  <div class="dlg-body" id="engine-body"></div>
+</dialog>
+
+<script src="js/stats.js"></script>
+<script src="js/parse.js"></script>
+<script src="js/clean.js"></script>
+<script src="js/analyze.js"></script>
+<script src="js/images.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/report.js"></script>
+<script src="js/ai-adapter.js"></script>
+<script src="js/session.js"></script>
+<script src="js/samples.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/tab-data.js"></script>
+<script src="js/tab-analysis.js"></script>
+<script src="js/tab-images.js"></script>
+<script src="js/tab-ask.js"></script>
+<script>App.start();</script>
+</body>
+</html>
